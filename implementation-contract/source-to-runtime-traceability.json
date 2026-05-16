@@ -1,0 +1,117 @@
+{
+  "schema": "fana.implementation.traceability_map.v1",
+  "map_id": "fana_os_traceability_initial",
+  "map_version": "1.0.0",
+  "fana_source_version": "0.10.0",
+  "target_runtime": {
+    "repository_name": "FANA-OS",
+    "runtime_plane": "trusted_runtime_plane"
+  },
+  "module_mappings": [
+    {
+      "module_id": "proposal_pipeline",
+      "implementation_surface": "proposal intake API plus reconciliation worker",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-070-typed-proposals.json",
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-071-reconciliation-and-decision-outcomes.json",
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-073-constitutional-rejection-and-refusal.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/standards/proposal-record-standard.md",
+        "regulations/protocols/proposal-reconciliation-protocol.md"
+      ],
+      "required_receipt_families": [
+        "proposal",
+        "decision",
+        "refusal"
+      ],
+      "required_fixture_refs": [
+        "proposal-record-pack",
+        "receipt-record-pack"
+      ],
+      "runtime_invariants": [
+        "no proposal may skip reconciliation before material effect",
+        "higher authority conflicts must resolve to refusal rather than silent execution",
+        "malformed proposals must be rejected or returned for additional evidence"
+      ],
+      "generated_artifact_constraints": [
+        "request logs are evidence aids and not authority",
+        "cached decision summaries must resolve back to receipt ids and source authority paths"
+      ],
+      "evidence_export_requirements": [
+        "proposal and decision receipts must be exportable to the oversight evidence path"
+      ]
+    },
+    {
+      "module_id": "receipt_and_evidence",
+      "implementation_surface": "receipt store, integrity log, and export adapter",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-10-oversight-and-audit/article-090-receipts-not-monitoring.json",
+        "constitution/chapters/chapter-10-oversight-and-audit/article-091-required-exports.json",
+        "constitution/chapters/chapter-10-oversight-and-audit/article-093-transparency-log-and-integrity-records.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/standards/receipt-record-standard.md",
+        "regulations/standards/oversight-store-standard.md",
+        "regulations/protocols/audit-export-protocol.md"
+      ],
+      "required_receipt_families": [
+        "decision",
+        "activation",
+        "revocation"
+      ],
+      "required_fixture_refs": [
+        "receipt-record-pack"
+      ],
+      "runtime_invariants": [
+        "receipts prove events but do not create authority",
+        "integrity failures must remain evidence-bearing",
+        "export narrowing or refusal must itself produce admissible evidence"
+      ],
+      "generated_artifact_constraints": [
+        "integrity digests and export summaries remain derived support artifacts",
+        "retention automation must not delete lawful history outside approved retention rules"
+      ],
+      "evidence_export_requirements": [
+        "oversight exports must preserve provenance, integrity posture, and admissibility status"
+      ]
+    },
+    {
+      "module_id": "identity_and_boundary_gate",
+      "implementation_surface": "passport scope resolver and governor boundary adapter",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-07-identity-passports-and-access/article-061-scoped-constitutional-access.json",
+        "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-031-governor-interface-and-boundary-surfaces.json",
+        "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-033-boundary-non-bypass-and-state-protection.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/standards/passport-record-standard.md",
+        "regulations/protocols/passport-issuance-and-revocation-protocol.md",
+        "regulations/protocols/non-bypass-egress-protocol.md"
+      ],
+      "required_receipt_families": [
+        "access",
+        "boundary",
+        "refusal",
+        "revocation"
+      ],
+      "required_fixture_refs": [
+        "passport-record-pack",
+        "proposal-record-pack",
+        "receipt-record-pack"
+      ],
+      "runtime_invariants": [
+        "passport scope may not widen higher authority",
+        "governor boundaries may not be bypassed by direct runtime calls",
+        "revoked credentials must lose operational authority deterministically"
+      ],
+      "generated_artifact_constraints": [
+        "cached access decisions must expire or recertify on passport changes",
+        "boundary policy compilations must remain traceable to source authority and receipt state"
+      ],
+      "evidence_export_requirements": [
+        "boundary refusals and credential revocations must remain auditable through linked receipts"
+      ]
+    }
+  ]
+}

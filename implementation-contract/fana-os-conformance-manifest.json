@@ -1,0 +1,162 @@
+{
+  "schema": "fana.implementation.conformance_manifest.v1",
+  "manifest_id": "fana_os_conformance_manifest_initial",
+  "manifest_version": "1.0.0",
+  "fana_source_version": "0.10.0",
+  "fana_source_commit": "601ca7ee6ce0fb58a27c8e121862724e31a48516",
+  "implementation_repository": {
+    "name": "FANA-OS",
+    "role": "subordinate_runtime_implementation",
+    "separate_from_source_repository": true
+  },
+  "implementation_versioning": {
+    "source_tag_or_release": "fana-source-0.10.0",
+    "implementation_release_policy": "implementation releases must declare the exact FANA source tag or commit they conform to",
+    "drift_detection_required": true
+  },
+  "generated_artifact_rules": [
+    "implementation-owned generated artifacts must remain reproducible from version-pinned source and implementation inputs",
+    "no generated implementation artifact may claim authority without a source path and conformance evidence link",
+    "implementation-specific configuration remains subordinate to controlling authority and must not widen passport, boundary, or receipt semantics"
+  ],
+  "module_classes": [
+    {
+      "module_id": "proposal_intake_surface",
+      "module_class": "proposal_intake",
+      "runtime_responsibility": "accept conformant proposal records, reject malformed records, and route valid proposals into reconciliation",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-070-typed-proposals.json",
+        "regulations/standards/proposal-record-standard.md"
+      ],
+      "supporting_rule_paths": [
+        "regulations/protocols/proposal-reconciliation-protocol.md"
+      ],
+      "expected_receipt_families": [
+        "proposal",
+        "refusal"
+      ],
+      "required_fixture_packs": [
+        "proposal-record-pack"
+      ],
+      "traceability_map_ref": "proposal_pipeline"
+    },
+    {
+      "module_id": "identity_and_boundary_gate",
+      "module_class": "identity_boundary_gate",
+      "runtime_responsibility": "resolve passport scope and Governor boundary dependency before material effect is permitted",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-07-identity-passports-and-access/article-061-scoped-constitutional-access.json",
+        "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-031-governor-interface-and-boundary-surfaces.json",
+        "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-033-boundary-non-bypass-and-state-protection.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/standards/passport-record-standard.md",
+        "regulations/protocols/non-bypass-egress-protocol.md"
+      ],
+      "expected_receipt_families": [
+        "access",
+        "boundary",
+        "refusal"
+      ],
+      "required_fixture_packs": [
+        "passport-record-pack",
+        "proposal-record-pack",
+        "receipt-record-pack"
+      ],
+      "traceability_map_ref": "identity_and_boundary_gate"
+    },
+    {
+      "module_id": "reconciliation_engine",
+      "module_class": "reconciliation_decision",
+      "runtime_responsibility": "evaluate authority, boundary, identity, and evidence requirements before accepting, narrowing, rejecting, or refusing proposals",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-071-reconciliation-and-decision-outcomes.json",
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-073-constitutional-rejection-and-refusal.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/protocols/proposal-reconciliation-protocol.md",
+        "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-033-boundary-non-bypass-and-state-protection.json"
+      ],
+      "expected_receipt_families": [
+        "decision",
+        "boundary",
+        "refusal"
+      ],
+      "required_fixture_packs": [
+        "proposal-record-pack",
+        "receipt-record-pack",
+        "passport-record-pack"
+      ],
+      "traceability_map_ref": "proposal_pipeline"
+    },
+    {
+      "module_id": "receipt_emission_surface",
+      "module_class": "receipt_emission",
+      "runtime_responsibility": "emit evidence-bearing receipts for accepted, narrowed, refused, revoked, and integrity-failed outcomes",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-072-receipt-families-and-evidence-requirements.json",
+        "regulations/standards/receipt-record-standard.md"
+      ],
+      "supporting_rule_paths": [
+        "constitution/chapters/chapter-10-oversight-and-audit/article-090-receipts-not-monitoring.json",
+        "constitution/chapters/chapter-10-oversight-and-audit/article-093-transparency-log-and-integrity-records.json"
+      ],
+      "expected_receipt_families": [
+        "proposal",
+        "decision",
+        "activation",
+        "refusal",
+        "revocation"
+      ],
+      "required_fixture_packs": [
+        "receipt-record-pack"
+      ],
+      "traceability_map_ref": "receipt_and_evidence"
+    },
+    {
+      "module_id": "oversight_export_adapter",
+      "module_class": "oversight_export",
+      "runtime_responsibility": "export required receipts and evidence references to the oversight path without entering runtime state",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-10-oversight-and-audit/article-091-required-exports.json",
+        "constitution/chapters/chapter-10-oversight-and-audit/article-092-oversight-store-properties.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/standards/oversight-store-standard.md",
+        "regulations/protocols/audit-export-protocol.md"
+      ],
+      "expected_receipt_families": [
+        "decision",
+        "activation",
+        "refusal"
+      ],
+      "required_fixture_packs": [
+        "receipt-record-pack"
+      ],
+      "traceability_map_ref": "receipt_and_evidence"
+    },
+    {
+      "module_id": "publication_linkage_adapter",
+      "module_class": "publication_linkage",
+      "runtime_responsibility": "track publication or conformance-pending posture for outcomes that require linked gazette or conformance follow-through",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-15-judiciary-gazette-amendments-and-evolution/article-161-gazette-publication-ratification-and-activation.json",
+        "constitution/chapters/chapter-15-judiciary-gazette-amendments-and-evolution/article-162-conformance-gates-and-constitutional-receipts.json"
+      ],
+      "supporting_rule_paths": [
+        "gazette/notices/notice-record-standard.md",
+        "gazette/ratifications/ratification-record-standard.md"
+      ],
+      "expected_receipt_families": [
+        "publication",
+        "activation",
+        "refusal"
+      ],
+      "required_fixture_packs": [
+        "judicial-decision-pack",
+        "treaty-review-pack"
+      ],
+      "traceability_map_ref": "publication_and_conformance"
+    }
+  ]
+}

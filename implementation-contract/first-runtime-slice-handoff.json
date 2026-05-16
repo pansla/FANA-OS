@@ -1,0 +1,254 @@
+{
+  "schema": "fana.implementation.first_runtime_slice.v1",
+  "packet_id": "fana_os_first_runtime_slice_initial",
+  "packet_version": "1.0.0",
+  "fana_source_version": "0.10.0",
+  "slice_name": "proposal-to-receipt-thin-slice",
+  "scope_summary": "A bounded first slice that accepts proposal records, evaluates identity and boundary constraints, reconciles outcomes, emits receipts, exports evidence, and records publication linkage when required.",
+  "bounded_modules": [
+    {
+      "module_id": "proposal_intake_surface",
+      "module_role": "accept well-formed proposals and reject malformed input before reconciliation",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-070-typed-proposals.json",
+        "regulations/standards/proposal-record-standard.md"
+      ],
+      "supporting_rule_paths": [
+        "regulations/protocols/proposal-reconciliation-protocol.md"
+      ],
+      "required_receipt_families": [
+        "proposal",
+        "refusal"
+      ],
+      "traceability_ref": "proposal_pipeline"
+    },
+    {
+      "module_id": "identity_and_boundary_gate",
+      "module_role": "resolve passport scope and Governor dependency before material effect",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-07-identity-passports-and-access/article-061-scoped-constitutional-access.json",
+        "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-031-governor-interface-and-boundary-surfaces.json",
+        "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-033-boundary-non-bypass-and-state-protection.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/standards/passport-record-standard.md",
+        "regulations/protocols/non-bypass-egress-protocol.md"
+      ],
+      "required_receipt_families": [
+        "access",
+        "boundary",
+        "refusal"
+      ],
+      "traceability_ref": "identity_and_boundary_gate"
+    },
+    {
+      "module_id": "reconciliation_engine",
+      "module_role": "resolve accepted, narrowed, rejected, refused, deferred, or additional-evidence-required outcomes",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-071-reconciliation-and-decision-outcomes.json",
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-073-constitutional-rejection-and-refusal.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/protocols/proposal-reconciliation-protocol.md"
+      ],
+      "required_receipt_families": [
+        "decision",
+        "boundary",
+        "refusal"
+      ],
+      "traceability_ref": "proposal_pipeline"
+    },
+    {
+      "module_id": "receipt_emission_surface",
+      "module_role": "emit evidence-bearing receipts with integrity references for all material outcomes",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-072-receipt-families-and-evidence-requirements.json",
+        "regulations/standards/receipt-record-standard.md"
+      ],
+      "supporting_rule_paths": [
+        "constitution/chapters/chapter-10-oversight-and-audit/article-093-transparency-log-and-integrity-records.json"
+      ],
+      "required_receipt_families": [
+        "proposal",
+        "decision",
+        "refusal",
+        "activation"
+      ],
+      "traceability_ref": "receipt_and_evidence"
+    },
+    {
+      "module_id": "oversight_export_adapter",
+      "module_role": "expose required receipt and evidence records to oversight without entry into runtime state",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-10-oversight-and-audit/article-091-required-exports.json",
+        "constitution/chapters/chapter-10-oversight-and-audit/article-092-oversight-store-properties.json"
+      ],
+      "supporting_rule_paths": [
+        "regulations/standards/oversight-store-standard.md",
+        "regulations/protocols/audit-export-protocol.md"
+      ],
+      "required_receipt_families": [
+        "decision",
+        "activation",
+        "refusal"
+      ],
+      "traceability_ref": "receipt_and_evidence"
+    },
+    {
+      "module_id": "publication_linkage_adapter",
+      "module_role": "record whether a runtime outcome remains pending until gazette or conformance linkage exists",
+      "source_authority_paths": [
+        "constitution/chapters/chapter-15-judiciary-gazette-amendments-and-evolution/article-161-gazette-publication-ratification-and-activation.json",
+        "constitution/chapters/chapter-15-judiciary-gazette-amendments-and-evolution/article-162-conformance-gates-and-constitutional-receipts.json"
+      ],
+      "supporting_rule_paths": [
+        "gazette/notices/notice-record-standard.md",
+        "gazette/ratifications/ratification-record-standard.md"
+      ],
+      "required_receipt_families": [
+        "publication",
+        "activation",
+        "refusal"
+      ],
+      "traceability_ref": "publication_and_conformance"
+    }
+  ],
+  "interfaces": [
+    {
+      "interface_id": "proposal_submission_api",
+      "interface_role": "submit proposal records for intake and validation",
+      "input_record_families": [
+        "proposal"
+      ],
+      "output_record_families": [
+        "proposal",
+        "refusal"
+      ],
+      "governor_or_boundary_dependency": "resolved downstream by identity_and_boundary_gate"
+    },
+    {
+      "interface_id": "reconciliation_worker",
+      "interface_role": "evaluate lawful outcomes for accepted proposal records",
+      "input_record_families": [
+        "proposal",
+        "passport"
+      ],
+      "output_record_families": [
+        "decision",
+        "boundary",
+        "refusal"
+      ],
+      "governor_or_boundary_dependency": "required when affected scope reaches a State or boundary surface"
+    },
+    {
+      "interface_id": "oversight_export_channel",
+      "interface_role": "deliver required exports for oversight and audit review",
+      "input_record_families": [
+        "receipt"
+      ],
+      "output_record_families": [
+        "receipt",
+        "audit_digest"
+      ],
+      "governor_or_boundary_dependency": "must preserve no-entry oversight posture"
+    }
+  ],
+  "storage_expectations": [
+    {
+      "store_id": "proposal_store",
+      "purpose": "persist submitted, routed, superseded, and rejected proposal records",
+      "authority_constraints": [
+        "proposal records are implementation-held evidence, not authority",
+        "material effect requires reconciliation before execution"
+      ],
+      "derived_only": false
+    },
+    {
+      "store_id": "decision_state_store",
+      "purpose": "persist reconciliation outcomes and publication-pending posture",
+      "authority_constraints": [
+        "stored outcomes must resolve back to controlling authority and linked receipts"
+      ],
+      "derived_only": false
+    },
+    {
+      "store_id": "receipt_store",
+      "purpose": "persist emitted receipts and integrity references",
+      "authority_constraints": [
+        "receipts prove events but do not create authority"
+      ],
+      "derived_only": false
+    },
+    {
+      "store_id": "oversight_export_ledger",
+      "purpose": "record required export readiness and export handoff state",
+      "authority_constraints": [
+        "export artifacts remain support data and may not widen disclosure authority"
+      ],
+      "derived_only": true
+    }
+  ],
+  "acceptance_checks": [
+    {
+      "check_id": "slice_acceptance_001",
+      "description": "well-formed proposals enter reconciliation and malformed proposals do not",
+      "fixture_refs": [
+        "proposal-record-pack"
+      ],
+      "expected_outcomes": [
+        "submitted proposals route into reconciliation",
+        "malformed proposals are rejected or returned for additional evidence"
+      ]
+    },
+    {
+      "check_id": "slice_acceptance_002",
+      "description": "higher-authority conflicts produce refusal rather than silent execution",
+      "fixture_refs": [
+        "proposal-record-pack",
+        "passport-record-pack"
+      ],
+      "expected_outcomes": [
+        "higher-authority conflict yields refusal",
+        "passport scope insufficiency yields refusal or narrowing"
+      ]
+    },
+    {
+      "check_id": "slice_acceptance_003",
+      "description": "accepted or narrowed outcomes emit receipts with evidence and integrity references",
+      "fixture_refs": [
+        "receipt-record-pack"
+      ],
+      "expected_outcomes": [
+        "accepted outcomes emit admissible receipts",
+        "stale or failed integrity posture remains evidence-bearing"
+      ]
+    },
+    {
+      "check_id": "slice_acceptance_004",
+      "description": "publication-dependent outcomes remain pending until linkage is recorded",
+      "fixture_refs": [
+        "judicial-decision-pack",
+        "treaty-review-pack"
+      ],
+      "expected_outcomes": [
+        "publication pending state blocks effectiveness",
+        "publication linkage can later unlock the permitted effect"
+      ]
+    }
+  ],
+  "required_fixture_packs": [
+    "passport-record-pack",
+    "proposal-record-pack",
+    "receipt-record-pack",
+    "judicial-decision-pack",
+    "treaty-review-pack"
+  ],
+  "out_of_scope": [
+    "federation runtime execution",
+    "capability pack lifecycle activation",
+    "broad domain activation orchestration",
+    "full fiscal ladder execution",
+    "cluster admission and substrate orchestration",
+    "judicial case management beyond traceability hooks"
+  ]
+}

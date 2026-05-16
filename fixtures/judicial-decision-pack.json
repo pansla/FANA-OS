@@ -1,0 +1,94 @@
+{
+  "schema": "fana.test.fixture_pack.v1",
+  "pack_id": "judicial-decision-pack",
+  "family": "judicial_decision_record",
+  "version": "1.0.0",
+  "description": "Judicial decision fixtures covering effective holdings and stayed outcomes.",
+  "source_paths": [
+    "judiciary/decisions/decision-record-standard.md",
+    "laws/framework-laws/gazette-and-judiciary-law.md",
+    "constitution/chapters/chapter-15-judiciary-gazette-amendments-and-evolution/article-162-conformance-gates-and-constitutional-receipts.json"
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "judicial-decision-effective-boundary-holding",
+      "scenario": "Accept a judicial decision that becomes effective with linked follow-on actions and receipts.",
+      "expectation": "accept",
+      "source_paths": [
+        "judiciary/decisions/decision-record-standard.md"
+      ],
+      "payload": {
+        "record_type": "fana.judicial_decision",
+        "record_version": "1.0.0",
+        "judicial_decision_id": "decision_fixture_boundary_001",
+        "source_authority": [
+          "constitution/chapters/chapter-15-judiciary-gazette-amendments-and-evolution/article-162-conformance-gates-and-constitutional-receipts.json",
+          "laws/framework-laws/gazette-and-judiciary-law.md"
+        ],
+        "controlling_authority_chain": [
+          "constitution",
+          "framework_law",
+          "judicial_decision_standard"
+        ],
+        "decided_dispute_or_interpretation_references": [
+          "dispute_fixture_boundary_001"
+        ],
+        "holding_class": "conformance_holding",
+        "holding_scope": "state_alpha_egress_control",
+        "evidence_basis": [
+          "receipt_fixture_activation_002"
+        ],
+        "required_follow_on_actions": [
+          "maintain_refusal_until_boundary_requirements_satisfied"
+        ],
+        "publication_posture": "gazette_notice_required",
+        "linked_receipt_ids": [
+          "receipt_fixture_activation_002"
+        ],
+        "status": "effective"
+      }
+    },
+    {
+      "fixture_id": "judicial-decision-stayed-pending-publication",
+      "scenario": "Stay a judicial decision until required publication dependencies are satisfied.",
+      "expectation": "stay",
+      "expected_reason_classes": [
+        "publication_pending",
+        "effectiveness_stayed"
+      ],
+      "source_paths": [
+        "judiciary/decisions/decision-record-standard.md",
+        "gazette/notices/notice-record-standard.md"
+      ],
+      "payload": {
+        "record_type": "fana.judicial_decision",
+        "record_version": "1.0.0",
+        "judicial_decision_id": "decision_fixture_boundary_002",
+        "source_authority": [
+          "laws/framework-laws/gazette-and-judiciary-law.md"
+        ],
+        "controlling_authority_chain": [
+          "constitution",
+          "framework_law",
+          "judicial_decision_standard"
+        ],
+        "decided_dispute_or_interpretation_references": [
+          "dispute_fixture_boundary_001"
+        ],
+        "holding_class": "publication_dependent_holding",
+        "holding_scope": "domain_activation_publication_gate",
+        "evidence_basis": [
+          "receipt_fixture_activation_001"
+        ],
+        "required_follow_on_actions": [
+          "publish_notice_before_effectiveness"
+        ],
+        "publication_posture": "publication_pending",
+        "linked_receipt_ids": [
+          "receipt_fixture_activation_001"
+        ],
+        "status": "stayed"
+      }
+    }
+  ]
+}

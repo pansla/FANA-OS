@@ -1,0 +1,106 @@
+{
+  "schema": "fana.test.fixture_pack.v1",
+  "pack_id": "passport-record-pack",
+  "family": "passport_record",
+  "version": "1.0.0",
+  "description": "Passport issuance and revocation fixtures grounded in the passport standard and revocation protocol.",
+  "source_paths": [
+    "regulations/standards/passport-record-standard.md",
+    "regulations/protocols/passport-issuance-and-revocation-protocol.md",
+    "laws/framework-laws/passport-and-access-baseline-law.md",
+    "constitution/chapters/chapter-07-identity-passports-and-access/article-060-fana-passports-and-agent-identity.json"
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "passport-active-minimum-scope",
+      "scenario": "Accept a minimum-scope active passport with explicit action, access, and receipt requirements.",
+      "expectation": "accept",
+      "source_paths": [
+        "regulations/standards/passport-record-standard.md",
+        "regulations/protocols/passport-issuance-and-revocation-protocol.md"
+      ],
+      "payload": {
+        "record_type": "fana.passport",
+        "record_version": "1.0.0",
+        "passport_id": "passport_fixture_agent_ops_001",
+        "subject_id": "agent_fixture_ops_001",
+        "subject_class": "tool_backed_agent",
+        "issuer_id": "identity_trust_department",
+        "issuer_class": "department_surface",
+        "authority_scope": [
+          "article_060",
+          "article_061",
+          "article_064"
+        ],
+        "resource_scope": [
+          "oversight_export_digest"
+        ],
+        "constitutional_access_scope": [
+          "agent_operational_guidance"
+        ],
+        "permitted_action_classes": [
+          "read",
+          "submit_proposal"
+        ],
+        "expiry_or_review_condition": "review_required_on_2026_12_31",
+        "revocation_path": "regulations/protocols/passport-issuance-and-revocation-protocol.md",
+        "receipt_requirements": [
+          "issuance_receipt",
+          "renewal_receipt"
+        ],
+        "source_authority": [
+          "constitution/chapters/chapter-07-identity-passports-and-access/article-060-fana-passports-and-agent-identity.json",
+          "constitution/chapters/chapter-07-identity-passports-and-access/article-061-scoped-constitutional-access.json",
+          "laws/framework-laws/passport-and-access-baseline-law.md"
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "fixture_id": "passport-revoked-over-scoped",
+      "scenario": "Revoke an over-scoped passport and require supporting revocation receipts.",
+      "expectation": "revoke",
+      "expected_reason_classes": [
+        "over_scoped_passport",
+        "higher_authority_block"
+      ],
+      "source_paths": [
+        "regulations/protocols/passport-issuance-and-revocation-protocol.md"
+      ],
+      "payload": {
+        "record_type": "fana.passport",
+        "record_version": "1.0.0",
+        "passport_id": "passport_fixture_agent_ops_002",
+        "subject_id": "agent_fixture_ops_002",
+        "subject_class": "model_backed_agent",
+        "issuer_id": "identity_trust_department",
+        "issuer_class": "department_surface",
+        "authority_scope": [
+          "article_060",
+          "article_061",
+          "article_110"
+        ],
+        "resource_scope": [
+          "state_cluster_control_plane"
+        ],
+        "constitutional_access_scope": [
+          "restricted_operational_security_material"
+        ],
+        "permitted_action_classes": [
+          "read",
+          "direct_runtime_mutation"
+        ],
+        "expiry_or_review_condition": "revoked_after_boundary_review",
+        "revocation_path": "regulations/protocols/passport-issuance-and-revocation-protocol.md",
+        "receipt_requirements": [
+          "revocation_receipt"
+        ],
+        "source_authority": [
+          "constitution/chapters/chapter-07-identity-passports-and-access/article-061-scoped-constitutional-access.json",
+          "laws/framework-laws/passport-and-access-baseline-law.md"
+        ],
+        "status": "revoked"
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "fana.test.fixture_pack.v1",
+  "pack_id": "treaty-review-pack",
+  "family": "treaty_review_case",
+  "version": "1.0.0",
+  "description": "Treaty-review protocol fixtures covering narrow approval and refusal for compatibility-blind exchange.",
+  "source_paths": [
+    "regulations/protocols/treaty-ratification-protocol.md",
+    "laws/framework-laws/federation-and-evolution-law.md",
+    "constitution/chapters/chapter-06-intercontinental-relations/article-050-embassies-and-treaties.json"
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "treaty-review-approved-with-publication-pending",
+      "scenario": "Accept a treaty-review case that is approved subject to publication dependency tracking.",
+      "expectation": "accept",
+      "source_paths": [
+        "regulations/protocols/treaty-ratification-protocol.md"
+      ],
+      "payload": {
+        "case_type": "treaty_review",
+        "case_id": "treaty_fixture_001",
+        "proposal_id": "proposal_fixture_treaty_001",
+        "participating_orders": [
+          "fana_continent_alpha",
+          "external_order_beta"
+        ],
+        "controlling_authority": [
+          "constitution/chapters/chapter-06-intercontinental-relations/article-050-embassies-and-treaties.json",
+          "laws/framework-laws/federation-and-evolution-law.md"
+        ],
+        "recognition_posture": "externally_recognized_actor",
+        "requested_treaty_class": "data_exchange",
+        "affected_scope": [
+          "limited_export_digest_exchange"
+        ],
+        "exchange_confidentiality_egress_implications": [
+          "non_bypass_egress_enforced"
+        ],
+        "compatibility_basis": "schema_v1_compatible",
+        "expected_receipt_family": "external_exchange",
+        "required_gazette_dependencies": [
+          "gazette_ratification_required"
+        ],
+        "status": "treaty approved"
+      }
+    },
+    {
+      "fixture_id": "treaty-review-refused-compatibility-blind",
+      "scenario": "Refuse a treaty-review case that lacks compatibility and boundary preservation evidence.",
+      "expectation": "refuse",
+      "expected_reason_classes": [
+        "compatibility_blind",
+        "boundary_preservation_missing"
+      ],
+      "source_paths": [
+        "regulations/protocols/treaty-ratification-protocol.md"
+      ],
+      "payload": {
+        "case_type": "treaty_review",
+        "case_id": "treaty_fixture_002",
+        "proposal_id": "proposal_fixture_treaty_002",
+        "participating_orders": [
+          "fana_continent_alpha",
+          "external_order_gamma"
+        ],
+        "controlling_authority": [
+          "laws/framework-laws/federation-and-evolution-law.md"
+        ],
+        "recognition_posture": "unverified_external",
+        "requested_treaty_class": "runtime_entry",
+        "affected_scope": [
+          "cross_boundary_runtime_mutation"
+        ],
+        "exchange_confidentiality_egress_implications": [
+          "egress_controls_unspecified"
+        ],
+        "compatibility_basis": "not_provided",
+        "expected_receipt_family": "refusal",
+        "required_gazette_dependencies": [
+          "gazette_ratification_required"
+        ],
+        "status": "treaty refused"
+      }
+    }
+  ]
+}

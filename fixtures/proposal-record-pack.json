@@ -1,0 +1,86 @@
+{
+  "schema": "fana.test.fixture_pack.v1",
+  "pack_id": "proposal-record-pack",
+  "family": "proposal_record",
+  "version": "1.0.0",
+  "description": "Proposal acceptance and refusal fixtures grounded in proposal intake and reconciliation rules.",
+  "source_paths": [
+    "regulations/standards/proposal-record-standard.md",
+    "regulations/protocols/proposal-reconciliation-protocol.md",
+    "laws/framework-laws/proposal-and-receipt-baseline-law.md"
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "proposal-submitted-with-evidence",
+      "scenario": "Accept a submitted proposal with explicit evidence, scope, and expected receipt family.",
+      "expectation": "accept",
+      "source_paths": [
+        "regulations/standards/proposal-record-standard.md",
+        "regulations/protocols/proposal-reconciliation-protocol.md"
+      ],
+      "payload": {
+        "record_type": "fana.proposal",
+        "record_version": "1.0.0",
+        "proposal_id": "proposal_fixture_activation_001",
+        "proposal_class": "activation",
+        "proposing_subject_id": "agent_fixture_ops_001",
+        "passport_or_credential_id": "passport_fixture_agent_ops_001",
+        "requested_action": "activate_software_factory_domain",
+        "target_authority_surface": "subordinate-constitutions/business-domains/software-factory",
+        "affected_state_or_resource": "software_factory_domain_surface",
+        "requested_scope": [
+          "domain_activation"
+        ],
+        "evidence_supplied": [
+          "receipt_identity_readiness_001",
+          "receipt_boundary_readiness_001"
+        ],
+        "expected_receipt_family": "activation",
+        "expiry_or_review_condition": "review_if_not_reconciled_by_2026_06_30",
+        "idempotency_or_supersession_key": "proposal_fixture_activation_001_v1",
+        "source_authority": [
+          "laws/framework-laws/proposal-and-receipt-baseline-law.md",
+          "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-070-typed-proposals.json"
+        ],
+        "status": "submitted"
+      }
+    },
+    {
+      "fixture_id": "proposal-refused-higher-authority-conflict",
+      "scenario": "Refuse a proposal that conflicts with higher authority even though it is well-formed.",
+      "expectation": "refuse",
+      "expected_reason_classes": [
+        "higher_authority_conflict",
+        "passport_scope_insufficient"
+      ],
+      "source_paths": [
+        "regulations/protocols/proposal-reconciliation-protocol.md"
+      ],
+      "payload": {
+        "record_type": "fana.proposal",
+        "record_version": "1.0.0",
+        "proposal_id": "proposal_fixture_runtime_egress_002",
+        "proposal_class": "boundary_interaction",
+        "proposing_subject_id": "agent_fixture_ops_002",
+        "passport_or_credential_id": "passport_fixture_agent_ops_002",
+        "requested_action": "bypass_governor_egress_control",
+        "target_authority_surface": "runtime_control_plane",
+        "affected_state_or_resource": "state_alpha_egress",
+        "requested_scope": [
+          "direct_egress_exception"
+        ],
+        "evidence_supplied": [
+          "receipt_expired_override_001"
+        ],
+        "expected_receipt_family": "refusal",
+        "expiry_or_review_condition": "expires_immediately_if_refused",
+        "idempotency_or_supersession_key": "proposal_fixture_runtime_egress_002_v1",
+        "source_authority": [
+          "constitution/chapters/chapter-04-counties-states-worlds-and-governors/article-033-boundary-non-bypass-and-state-protection.json",
+          "regulations/protocols/proposal-reconciliation-protocol.md"
+        ],
+        "status": "refused"
+      }
+    }
+  ]
+}

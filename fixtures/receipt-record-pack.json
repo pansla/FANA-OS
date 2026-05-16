@@ -1,0 +1,77 @@
+{
+  "schema": "fana.test.fixture_pack.v1",
+  "pack_id": "receipt-record-pack",
+  "family": "receipt_record",
+  "version": "1.0.0",
+  "description": "Receipt fixtures covering accepted evidence-bearing decisions and stale evidence failures.",
+  "source_paths": [
+    "regulations/standards/receipt-record-standard.md",
+    "regulations/protocols/proposal-reconciliation-protocol.md",
+    "constitution/chapters/chapter-10-oversight-and-audit/article-090-receipts-not-monitoring.json"
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "receipt-activation-accepted",
+      "scenario": "Accept an activation receipt with authority, evidence, and integrity references.",
+      "expectation": "accept",
+      "source_paths": [
+        "regulations/standards/receipt-record-standard.md"
+      ],
+      "payload": {
+        "record_type": "fana.receipt",
+        "record_version": "1.0.0",
+        "receipt_id": "receipt_fixture_activation_001",
+        "receipt_family": "activation",
+        "subject_id": "agent_fixture_ops_001",
+        "actor_id": "presidents_office_formation_surface",
+        "source_authority": [
+          "laws/framework-laws/proposal-and-receipt-baseline-law.md",
+          "constitution/chapters/chapter-08-proposals-reconciliation-and-receipts/article-072-receipt-families-and-evidence-requirements.json"
+        ],
+        "related_proposal_id": "proposal_fixture_activation_001",
+        "decision_authority": "presidents_office_activation_council",
+        "affected_scope_or_resource": "software_factory_domain_surface",
+        "outcome": "accepted",
+        "reason_class": "activation_requirements_satisfied",
+        "time_or_sequence_marker": "2026-05-16T22:00:00Z",
+        "evidence_reference": "oversight://receipts/activation/001",
+        "integrity_reference": "sha256:fixture-integrity-accepted-001",
+        "status": "recorded"
+      }
+    },
+    {
+      "fixture_id": "receipt-failed-stale-evidence",
+      "scenario": "Record a stale evidence failure that future implementers must treat as non-accepting.",
+      "expectation": "stale",
+      "expected_reason_classes": [
+        "stale_evidence",
+        "failed_integrity_check"
+      ],
+      "source_paths": [
+        "regulations/standards/receipt-record-standard.md",
+        "constitution/chapters/chapter-10-oversight-and-audit/article-093-transparency-log-and-integrity-records.json"
+      ],
+      "payload": {
+        "record_type": "fana.receipt",
+        "record_version": "1.0.0",
+        "receipt_id": "receipt_fixture_activation_002",
+        "receipt_family": "decision",
+        "subject_id": "agent_fixture_ops_002",
+        "actor_id": "oversight_audit_department",
+        "source_authority": [
+          "constitution/chapters/chapter-10-oversight-and-audit/article-093-transparency-log-and-integrity-records.json",
+          "regulations/standards/receipt-record-standard.md"
+        ],
+        "related_proposal_id": "proposal_fixture_runtime_egress_002",
+        "decision_authority": "oversight_integrity_review",
+        "affected_scope_or_resource": "state_alpha_egress",
+        "outcome": "failed_integrity_check",
+        "reason_class": "stale_evidence",
+        "time_or_sequence_marker": "2026-05-16T22:15:00Z",
+        "evidence_reference": "oversight://receipts/activation/002",
+        "integrity_reference": "sha256:fixture-integrity-stale-002",
+        "status": "recorded"
+      }
+    }
+  ]
+}
