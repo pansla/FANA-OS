@@ -1,5 +1,9 @@
 # FANA-OS
 
+## Environment Preflight
+
+Before ingesting the rest of this repository context, read `environment-aware/README.md` and every file it lists. This is the first-read gate because it defines the local runtime, auth, ports, tools, and constraints that change the correct execution path.
+
 FANA-OS is the subordinate runtime implementation repository for the Federal AI-Native Architecture.
 
 This repository is not the constitutional source of truth. Constitutional authority remains in the sibling source repository at `../FANA/`. FANA-OS implements a bounded runtime slice and proves conformance back to that source through the copied implementation contract bundle under `implementation-contract/`.

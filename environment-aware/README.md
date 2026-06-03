@@ -14,14 +14,16 @@ Prevent future agents from rediscovering the same WSL, Podman, auth, dependency,
 
 ## Required reads
 
-Before running setup, build, test, container, or GitHub commands, read:
+Before ingesting repository context or running commands, read:
 
 - `current-environment.md`
 - `known-constraints.md`
 - `tool-inventory.md`
 - `ports-and-services.md`
 - `auth-and-remotes.md`
+- `container-strategy.md`
 - `incident-log.md`
+- `update-protocol.md`
 
 ## Update rule
 
